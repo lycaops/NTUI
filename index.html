@@ -74,7 +74,7 @@
     font-size:46px;line-height:1;color:var(--navy);letter-spacing:.01em;white-space:nowrap;
   }
   .sub{top:242px;display:flex;align-items:center;justify-content:center;gap:26px}
-  .sub .rule{height:2px;width:300px;background:linear-gradient(90deg,transparent,var(--gold));}
+  .sub .rule{height:2px;width:170px;background:linear-gradient(90deg,transparent,var(--gold));}
   .sub .rule.r{background:linear-gradient(270deg,transparent,var(--gold));}
   .sub .txt{
     font-family:"Cinzel",serif;font-weight:700;font-size:25px;letter-spacing:.34em;color:var(--navy);
@@ -88,7 +88,7 @@
   .certify{top:398px;font-family:"Cinzel",serif;font-weight:700;font-size:17px;letter-spacing:.2em;color:var(--navy)}
   .name{top:414px;display:flex;justify-content:center}
   .name .val{
-    min-width:560px;max-width:900px;min-height:58px;padding:0 24px;border-bottom:2px solid var(--navy);white-space:nowrap;
+    min-width:520px;max-width:760px;min-height:58px;padding:0 24px;border-bottom:2px solid var(--navy);white-space:nowrap;
     font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:48px;line-height:58px;color:var(--navy);
   }
   
@@ -102,14 +102,47 @@
   }
   .part{
     top:602px;font-family:"Cinzel",serif;font-weight:500;color:var(--navy);
-    font-size:19px;letter-spacing:.16em;line-height:1.5;text-transform:uppercase;
+    font-size:17px;letter-spacing:.12em;line-height:1.6;text-transform:uppercase;
   }
-  .part .l2{display:block;font-size:19px}
+  .part .l2{display:block;font-size:17px}
 
   .sig{position:absolute;top:702px;width:270px;text-align:center}
-  .sig.l{left:150px}.sig.r{left:702px}
+  .sig.l{left:195px}.sig.r{left:657px}
   .sig .line{height:0;border-top:2px solid var(--navy);margin-bottom:6px}
   .sig .role{font-family:"Cinzel",serif;font-weight:700;font-size:17px;letter-spacing:.2em;color:var(--navy);padding-left:.2em}
+
+  .files-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .files-row input[type=file]{font-size:14px;max-width:100%}
+  .files-note{font-size:12px;color:#5b6690}
+  .btn.small{padding:8px 14px;font-size:13px}
+
+  /* ---------- Pigeon podiums (on certificate) ---------- */
+  #pgLayer{position:absolute;inset:0;pointer-events:none}
+  .pg{position:absolute;width:120px;height:140px;transform-origin:0 0}
+  .pg svg{position:absolute;left:0;top:0;width:120px;height:140px;overflow:visible}
+  .pg img.bird{position:absolute;left:12px;top:17px;width:96px;height:67px;object-fit:contain;object-position:center bottom;
+    filter:drop-shadow(0 2px 2px rgba(11,31,107,.30))}
+
+  /* ---------- Pigeon upload cards (panel) ---------- */
+  .pgsec{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
+  .pgsec h2{margin:0 0 4px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#44507a}
+  .pgsec p{margin:0 0 12px;font-size:12.5px;color:#5b6690}
+  .pggrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  @media(max-width:900px){.pggrid{grid-template-columns:repeat(2,1fr)}}
+  .pgcard{border:1px solid var(--line);border-radius:10px;padding:10px;background:#f8f9fd;display:flex;flex-direction:column;gap:8px}
+  .pgcard.has{background:#fff;border-color:#9fb0dc}
+  .pgcard .t{font-size:12px;font-weight:700;color:#44507a;display:flex;justify-content:space-between;align-items:center}
+  .pgcard .t button{border:0;background:none;color:#b3162b;font-size:12px;font-weight:600;cursor:pointer;padding:0;display:none}
+  .pgcard.has .t button{display:inline}
+  .pgcard .drop{height:78px;border:1.5px dashed #9fb0dc;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    text-align:center;font-size:12px;font-weight:600;color:#44507a;cursor:pointer;background:#fff;overflow:hidden}
+  .pgcard .drop img{max-width:100%;max-height:100%;object-fit:contain}
+  .pgcard .drop input{display:none}
+  .pgsec .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .pgsec .chk{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#44507a;text-transform:none;letter-spacing:0;margin:0}
+  .pgsec .chk input{width:auto}
+  .pgcard .idrow{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#44507a;white-space:nowrap}
+  .pgcard .idrow input{padding:7px 8px;font-size:14px;min-width:0}
 
   /* ---------- Print ---------- */
   @page{size:A4 landscape;margin:0}
@@ -118,6 +151,7 @@
     .panel{display:none !important}
     .stage{margin:0 !important;width:1122px !important;height:793px !important}
     #cert{transform:none !important;box-shadow:none}
+    .pg.empty{display:none !important}
   }
 </style>
 </head>
@@ -159,6 +193,19 @@
         <span class="colon">:</span>
         <div class="unit"><input id="fly-m" type="number" min="0" max="59" step="1" placeholder="00" inputmode="numeric" aria-label="Minutes"><span>min</span></div>
       </div>
+    </div>
+    <div class="pgsec">
+      <h2>Winning pigeons</h2>
+      <p>Add as many pigeons as you need (up to 12). Each one stands on its own winner podium with a name tag, down both sides of the diploma. A white photo background is removed automatically.</p>
+      <div class="tools">
+        <button class="btn primary small" id="pgAdd" type="button">+ Add pigeon</button>
+        <label class="btn secondary small" style="margin:0;text-transform:none;letter-spacing:0;font-size:13px">Add several PNGs at once
+          <input id="pgFiles" type="file" accept="image/png,image/*" multiple style="display:none"></label>
+        <button class="btn secondary small" id="pgClear" type="button">Remove all</button>
+        <label class="chk"><input type="checkbox" id="pgBg" checked> Remove white background</label>
+        <span class="files-note" id="pgNote"></span>
+      </div>
+      <div class="pggrid" id="pgGrid"></div>
     </div>
     <div class="actions">
       <button class="btn primary" id="btnPrint" type="button">Print / Save as PDF</button>
@@ -255,6 +302,7 @@
     Has successfully participated in the
     <span class="l2" id="o-comp">National Tippler Union Italy Senior Competition - 2026</span>
   </div>
+  <div id="pgLayer" aria-hidden="true"></div>
   <div class="sig l"><div class="line"></div><div class="role">PRESIDENT</div></div>
   <div class="sig r"><div class="line"></div><div class="role">SECRETARY</div></div>
 </div>
@@ -272,7 +320,7 @@
     var t = $('tournament').value, y = $('year').value.trim() || '2026';
     $('o-sub').textContent = t + ' - ' + y;
     $('o-comp').textContent = 'National Tippler Union Italy ' + t + ' Competition - ' + y;
-    $('o-name').textContent = $('name').value;
+    $('o-name').textContent = $('name').value; if(window.fitName) fitName();
     $('o-place').textContent = $('place').value;
     var h=$('fly-h').value.trim(), m=$('fly-m').value.trim(), f='';
     if(h!==''||m!==''){
@@ -284,7 +332,7 @@
   document.querySelectorAll('.seg').forEach(function(g){
     var hid=$(g.dataset.target), btns=g.querySelectorAll('button');
     function sync(){ btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v===hid.value ? 'true':'false'); }); }
-    btns.forEach(function(b){ b.addEventListener('click', function(){ hid.value=b.dataset.v; sync(); render(); }); });
+    btns.forEach(function(b){ b.addEventListener('click', function(){ hid.value=b.dataset.v; sync(); render(); hid.dispatchEvent(new Event('change')); }); });
     sync();
   });
   ['year','name','fly-h','fly-m'].forEach(function(id){
@@ -320,7 +368,7 @@
     ready.then(function(){
       return html2canvas(cert, {
         scale:3, backgroundColor:'#ffffff', useCORS:true, width:1122, height:793, windowWidth:1400,
-        onclone:function(doc){ var c = doc.getElementById('cert'); c.style.transform='none'; c.style.boxShadow='none'; }
+        onclone:function(doc){ var c = doc.getElementById('cert'); c.style.transform='none'; c.style.boxShadow='none'; doc.querySelectorAll('.pg.empty').forEach(function(n){n.style.display='none'}); }
       });
     }).then(function(canvas){
       var pdf = new window.jspdf.jsPDF({orientation:'landscape', unit:'mm', format:'a4'});
@@ -333,8 +381,168 @@
     });
   });
 
+  /* ---------- Pigeon podiums ---------- */
+  var MAXPG = 12, PG = [], grid = $('pgGrid'), layer = $('pgLayer'), note = $('pgNote');
+
+  /* remove a plain (white) background by flood-filling from the borders, then trim to the bird */
+  function processImage(src, removeBg){
+    return new Promise(function(res){
+      var im = new Image();
+      im.onload = function(){
+        try{
+          var sc = Math.min(1, 700/Math.max(im.naturalWidth, im.naturalHeight));
+          var w = Math.max(1,Math.round(im.naturalWidth*sc)), h = Math.max(1,Math.round(im.naturalHeight*sc));
+          var cv = document.createElement('canvas'); cv.width=w; cv.height=h;
+          var cx = cv.getContext('2d'); cx.drawImage(im,0,0,w,h);
+          var id = cx.getImageData(0,0,w,h), d = id.data;
+          function a(x,y){ return d[(y*w+x)*4+3]; }
+          var transparentCorner = a(0,0)<200 || a(w-1,0)<200 || a(0,h-1)<200 || a(w-1,h-1)<200;
+          if(removeBg && !transparentCorner){
+            // background colour = average of the four corners
+            var br=0,bg=0,bb=0, pts=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]];
+            pts.forEach(function(p){ var o=(p[1]*w+p[0])*4; br+=d[o]; bg+=d[o+1]; bb+=d[o+2]; });
+            br/=4; bg/=4; bb/=4;
+            function dist(o){ return Math.max(Math.abs(d[o]-br),Math.abs(d[o+1]-bg),Math.abs(d[o+2]-bb)); }
+            var TOL = 38, mark = new Uint8Array(w*h), q = new Int32Array(w*h), qh=0, qt=0;
+            function push(x,y){ var k=y*w+x; if(mark[k]) return; if(dist(k*4)<=TOL){ mark[k]=1; q[qt++]=k; } }
+            for(var x=0;x<w;x++){ push(x,0); push(x,h-1); }
+            for(var y=0;y<h;y++){ push(0,y); push(w-1,y); }
+            while(qh<qt){
+              var k=q[qh++], px=k%w, py=(k-px)/w;
+              if(px>0) push(px-1,py); if(px<w-1) push(px+1,py);
+              if(py>0) push(px,py-1); if(py<h-1) push(px,py+1);
+            }
+            for(var k2=0;k2<w*h;k2++) if(mark[k2]) d[k2*4+3]=0;
+            // soften the fringe: pixels touching the removed area that are still close to the background colour
+            for(var yy=1;yy<h-1;yy++) for(var xx=1;xx<w-1;xx++){
+              var kk=yy*w+xx; if(mark[kk]) continue;
+              if(mark[kk-1]||mark[kk+1]||mark[kk-w]||mark[kk+w]){
+                var dd=dist(kk*4);
+                if(dd<110) d[kk*4+3] = Math.round(255*Math.max(0,Math.min(1,(dd-TOL)/(110-TOL))));
+              }
+            }
+            cx.putImageData(id,0,0);
+          }
+          // trim transparent margins
+          var minx=w,miny=h,maxx=-1,maxy=-1;
+          for(var y2=0;y2<h;y2++) for(var x2=0;x2<w;x2++) if(d[(y2*w+x2)*4+3]>24){ if(x2<minx)minx=x2; if(x2>maxx)maxx=x2; if(y2<miny)miny=y2; if(y2>maxy)maxy=y2; }
+          if(maxx<0){ res(src); return; }
+          var tw=maxx-minx+1, th=maxy-miny+1, c2=document.createElement('canvas'); c2.width=tw; c2.height=th;
+          c2.getContext('2d').drawImage(cv,minx,miny,tw,th,0,0,tw,th);
+          res(c2.toDataURL('image/png'));
+        }catch(e){ res(src); }
+      };
+      im.onerror = function(){ res(src); };
+      im.src = src;
+    });
+  }
+
+  function readFile(f){ return new Promise(function(r){ var fr=new FileReader(); fr.onload=function(){r(fr.result)}; fr.onerror=function(){r(null)}; fr.readAsDataURL(f); }); }
+
+  function addPigeon(orig){
+    if(PG.length>=MAXPG){ note.textContent='Maximum '+MAXPG+' pigeons.'; return null; }
+    var p = {orig:'', src:'', id:''}, c = document.createElement('div'); c.className='pgcard';
+    c.innerHTML = '<div class="t"><span class="n"></span><button type="button" style="display:inline">Remove</button></div>'+
+      '<label class="drop"><span class="ph">Upload PNG</span><input type="file" accept="image/png,image/*"></label>'+
+      '<div class="idrow">N.T.U.I - <input type="text" inputmode="numeric" maxlength="4" placeholder="0000"></div>';
+    p.card = c; p.file = c.querySelector('input[type=file]'); p.drop = c.querySelector('.drop');
+    var idin = c.querySelector('.idrow input');
+    p.file.addEventListener('change', function(){
+      var f = p.file.files && p.file.files[0]; if(f) readFile(f).then(function(src){ if(src) setImage(p,src); });
+    });
+    idin.addEventListener('input', function(){ idin.value = idin.value.replace(/\D/g,'').slice(0,4); p.id = idin.value; renderPigeons(); });
+    c.querySelector('.t button').addEventListener('click', function(){ PG.splice(PG.indexOf(p),1); c.remove(); relabel(); renderPigeons(); });
+    PG.push(p); grid.appendChild(c); relabel();
+    if(orig) setImage(p,orig);
+    return p;
+  }
+  function relabel(){
+    PG.forEach(function(p,i){ p.card.querySelector('.n').textContent='Pigeon '+(i+1); p.file.setAttribute('aria-label','Pigeon '+(i+1)+' image'); });
+    $('pgAdd').disabled = PG.length>=MAXPG;
+  }
+  function setImage(p, orig){
+    p.orig = orig;
+    return processImage(orig, $('pgBg').checked).then(function(out){
+      p.src = out; p.card.classList.add('has');
+      p.drop.innerHTML=''; var im=new Image(); im.src=out; im.alt=''; p.drop.appendChild(im); p.drop.appendChild(p.file); p.file.value='';
+      renderPigeons();
+    });
+  }
+  $('pgAdd').addEventListener('click', function(){ addPigeon(); });
+  $('pgFiles').addEventListener('change', function(e){
+    var files = Array.prototype.filter.call(e.target.files, function(f){ return /^image\//.test(f.type); });
+    Promise.all(files.map(readFile)).then(function(list){
+      var n=0; list.filter(Boolean).forEach(function(src){
+        var free = PG.filter(function(p){ return !p.src; })[0];
+        if(free){ setImage(free,src); n++; } else if(addPigeon(src)) n++;
+      });
+      note.textContent = n+' image'+(n===1?'':'s')+' added'+(list.length>n?' (limit '+MAXPG+')':'')+'.';
+      e.target.value='';
+    });
+  });
+  $('pgClear').addEventListener('click', function(){ PG.slice().forEach(function(p){ p.card.remove(); }); PG.length=0; renderPigeons(); relabel(); note.textContent=''; });
+  $('pgBg').addEventListener('change', function(){ PG.forEach(function(p){ if(p.orig) setImage(p,p.orig); }); });
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var GOLD = '<linearGradient id="G{k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5f0e"/><stop offset=".3" stop-color="#f2d57c"/><stop offset=".6" stop-color="#c8962a"/><stop offset="1" stop-color="#f6e29b"/></linearGradient>';
+  function fill(t,k){ return t.replace(/\{k\}/g,k); }
+  function nicheSVG(k){
+    var d=document.createElementNS(NS,'svg'); d.setAttribute('viewBox','0 0 120 140');
+    d.innerHTML = fill('<defs>'+GOLD+
+      '<linearGradient id="N{k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef2fb"/><stop offset="1" stop-color="#d5e0f5"/></linearGradient>'+
+      '<radialGradient id="F{k}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2d57c" stop-opacity=".75"/><stop offset="1" stop-color="#f2d57c" stop-opacity="0"/></radialGradient></defs>'+
+      '<path d="M4 112 V58 A56 56 0 0 1 116 58 V112 Z" fill="url(#N{k})" stroke="url(#G{k})" stroke-width="2.2"/>'+
+      '<path d="M9 112 V58 A51 51 0 0 1 111 58 V112" fill="none" stroke="#0b1f6b" stroke-opacity=".45" stroke-width=".8"/>'+
+      '<ellipse cx="60" cy="86" rx="50" ry="13" fill="url(#F{k})"/>'+
+      '<polygon points="60,8 61.8,12.6 66.7,12.9 62.9,16 64.1,20.8 60,18.1 55.9,20.8 57.1,16 53.3,12.9 58.2,12.6" fill="url(#G{k})" stroke="#8a5f0e" stroke-width=".4"/>',k);
+    return d;
+  }
+  function frontSVG(k, num){
+    var d=document.createElementNS(NS,'svg'); d.setAttribute('viewBox','0 0 120 140');
+    d.innerHTML = fill('<defs>'+GOLD+
+      '<linearGradient id="B{k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4fc4"/><stop offset=".55" stop-color="#0d2f8a"/><stop offset="1" stop-color="#06185c"/></linearGradient>'+
+      '<linearGradient id="T{k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2f8a"/><stop offset="1" stop-color="#06185c"/></linearGradient></defs>'+
+      // podium: top plate, fluted body, base
+      '<rect x="24" y="90" width="72" height="18" fill="url(#B{k})"/>'+
+      '<path d="M36 90 V108 M48 90 V108 M60 90 V108 M72 90 V108 M84 90 V108" stroke="#fff" stroke-opacity=".10" stroke-width="1"/>'+
+      '<rect x="24" y="90" width="72" height="18" fill="none" stroke="url(#G{k})" stroke-width="1"/>'+
+      '<path d="M17 84 H103 L99 91 H21 Z" fill="url(#G{k})" stroke="#8a5f0e" stroke-width=".5"/>'+
+      '<path d="M18 84.8 H102" stroke="#fff6cf" stroke-width=".8" stroke-opacity=".8"/>'+
+      '<rect x="17" y="108" width="86" height="4.5" fill="url(#G{k})" stroke="#8a5f0e" stroke-width=".5"/>'+
+      // name tag
+      '<rect x="6" y="117" width="108" height="22" rx="3" fill="url(#T{k})" stroke="url(#G{k})" stroke-width="1.4"/>'+
+      '<rect x="9" y="120" width="102" height="16" rx="1.5" fill="none" stroke="#e6c05a" stroke-opacity=".55" stroke-width=".6"/>'+
+      '<text x="60" y="133" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" letter-spacing=".5"><tspan font-size="9" fill="#e6c05a">N.T.U.I -</tspan><tspan font-size="13" fill="#ffffff" dx="4">'+num+'</tspan></text>',k);
+    return d;
+  }
+  function renderPigeons(){
+    layer.innerHTML='';
+    var filled = PG.filter(function(p){ return p.src; }), cols=[[],[]];
+    filled.forEach(function(p,n){ cols[n%2].push(p); });
+    var CX=[116,1006], TOP=78, H=626, W=120, CH=140, GAP=4;
+    cols.forEach(function(list,ci){
+      var kk=list.length; if(!kk) return;
+      var slot=H/kk, sc=Math.min(1,(slot-GAP)/CH);
+      list.forEach(function(p,row){
+        var el=document.createElement('div'); el.className='pg'; var k=PG.indexOf(p);
+        var cy=TOP+slot*(row+.5);
+        el.style.left=(CX[ci]-W/2*sc)+'px'; el.style.top=(cy-CH/2*sc)+'px'; el.style.transform='scale('+sc.toFixed(3)+')';
+        var im=document.createElement('img'); im.className='bird'; im.alt=''; im.src=p.src;
+        el.appendChild(nicheSVG(k)); el.appendChild(im); el.appendChild(frontSVG(k,(p.id?('0000'+p.id).slice(-4):'0000')));
+        layer.appendChild(el);
+      });
+    });
+  }
+  addPigeon();
+
+  /* shrink long names so they never reach the podiums */
+  function fitName(){
+    var v = $('o-name'); v.style.fontSize=''; var sz = 48;
+    while(v.scrollWidth > v.clientWidth + 1 && sz > 26){ sz -= 2; v.style.fontSize = sz+'px'; }
+  }
+
   var logo=document.querySelector('.logo img'); $('wm').src=logo.src;
-  render(); fit();
+  window.fitName = fitName; render(); fit();
 })();
 </script>
 </body>
