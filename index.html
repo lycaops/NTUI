@@ -13,7 +13,8 @@
     --panel:#f3f5fa; --line:#cfd6e6;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
+  html,body{margin:0;padding:0;overflow-x:hidden}
+  html{-webkit-text-size-adjust:100%}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#e4e8f1;color:#1a2240}
 
   /* ---------- Control panel ---------- */
@@ -48,12 +49,11 @@
   .hint{font-size:12px;color:#5b6690;flex:1;min-width:220px}
 
   /* ---------- Certificate ---------- */
-  .stage{margin:0 auto 24px;position:relative}
+  .stage{margin:0 auto 24px;position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(11,31,107,.25)}
   #cert{
     width:1122px;height:793px;position:relative;overflow:hidden;background:#fff;
     transform-origin:top left;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
-    box-shadow:0 6px 24px rgba(11,31,107,.25);
   }
   #cert svg.bg{position:absolute;inset:0;width:100%;height:100%}
   #cert .layer{position:absolute;left:0;right:0;text-align:center}
@@ -144,6 +144,26 @@
   .pgcard .idrow{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#44507a;white-space:nowrap}
   .pgcard .idrow input{padding:7px 8px;font-size:14px;min-width:0}
 
+  /* ---------- Mobile ---------- */
+  .btn,.seg button{min-height:44px}
+  .pgcard .t button{padding:6px 0}
+  @media(max-width:700px){
+    body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+    .panel{margin:8px 8px 10px;border-radius:12px}
+    .panel-head{padding:12px 14px}.panel-head h1{font-size:15px}.panel-head span{display:none}
+    .panel-body{padding:14px;gap:14px}
+    .pggrid{grid-template-columns:repeat(2,1fr);gap:8px}
+    .pgcard{padding:8px}.pgcard .drop{height:70px}
+    .pgsec .tools .btn{flex:1 1 140px;justify-content:center;text-align:center}
+    .pgsec .tools .files-note{flex-basis:100%}
+    .stage{margin:0 auto 16px}
+    .actions{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+      background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(11,31,107,.12);flex-wrap:wrap;gap:8px}
+    .actions .btn{flex:1;padding:12px 8px}
+    .hint:not(.msg){display:none}
+    .hint.msg{flex-basis:100%;order:-1;min-width:0;text-align:center;font-size:12px}
+  }
+
   /* ---------- Print ---------- */
   @page{size:A4 landscape;margin:0}
   @media print{
@@ -151,6 +171,7 @@
     .panel{display:none !important}
     .stage{margin:0 !important;width:1122px !important;height:793px !important}
     #cert{transform:none !important;box-shadow:none}
+    .stage{box-shadow:none !important;overflow:visible !important}
     .pg.empty{display:none !important}
   }
 </style>
@@ -237,42 +258,36 @@
     </defs>
     <rect width="1122" height="793" fill="url(#paper)"/>
 
-    <!-- border: outer navy band, gold rules, concave-corner inner frame -->
-    <rect x="12" y="12" width="1098" height="769" fill="none" stroke="#0b1f6b" stroke-width="10"/>
-    <rect x="20" y="20" width="1082" height="753" fill="none" stroke="url(#gold)" stroke-width="3"/>
-    <rect x="28" y="28" width="1066" height="737" fill="none" stroke="#0b1f6b" stroke-width="1.2"/>
-    <rect x="34" y="34" width="1054" height="725" fill="none" stroke="url(#gold)" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round"/>
-    <path d="M74 44 H1048 A30 30 0 0 0 1078 74 V719 A30 30 0 0 0 1048 749 H74 A30 30 0 0 0 44 719 V74 A30 30 0 0 0 74 44 Z" fill="none" stroke="url(#gold)" stroke-width="3"/>
-    <path d="M82 52 H1040 A30 30 0 0 0 1070 82 V711 A30 30 0 0 0 1040 741 H82 A30 30 0 0 0 52 711 V82 A30 30 0 0 0 82 52 Z" fill="none" stroke="#0b1f6b" stroke-width="1.2"/>
-    <g transform="translate(44 44) scale(1 1)">
-      <path d="M0 0 L14 0 L0 14 Z" fill="url(#gold)" opacity="0"/>
-      <circle cx="9" cy="9" r="6.5" fill="url(#gold)" stroke="#8a5f0e" stroke-width=".8"/>
-      <circle cx="9" cy="9" r="2.4" fill="#0b1f6b"/>
-      <path d="M-14 -14 L-2 -14 M-14 -14 L-14 -2" stroke="#0b1f6b" stroke-width="0"/>
+    <!-- border: navy outer band, Italian tricolour band, gold rules, concave-corner inner frame -->
+    <defs>
+      <linearGradient id="itG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fa05a"/><stop offset="1" stop-color="#007a3d"/></linearGradient>
+      <linearGradient id="itR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0283c"/><stop offset="1" stop-color="#b3162b"/></linearGradient>
+      <clipPath id="clTop"><polygon points="14,14 1108,14 1096,26 26,26"/></clipPath>
+      <clipPath id="clBot"><polygon points="14,779 1108,779 1096,767 26,767"/></clipPath>
+    </defs>
+    <rect x="10" y="10" width="1102" height="773" fill="none" stroke="#0b1f6b" stroke-width="8"/>
+    <!-- tricolour band: top/bottom in thirds green | white | red, left side green, right side red -->
+    <g clip-path="url(#clTop)"><rect x="14" y="14" width="365" height="12" fill="url(#itG)"/><rect x="379" y="14" width="364" height="12" fill="#ffffff"/><rect x="743" y="14" width="365" height="12" fill="url(#itR)"/></g>
+    <g clip-path="url(#clBot)"><rect x="14" y="767" width="365" height="12" fill="url(#itG)"/><rect x="379" y="767" width="364" height="12" fill="#ffffff"/><rect x="743" y="767" width="365" height="12" fill="url(#itR)"/></g>
+    <polygon points="14,14 26,26 26,767 14,779" fill="url(#itG)"/>
+    <polygon points="1108,14 1096,26 1096,767 1108,779" fill="url(#itR)"/>
+    <path d="M14 14 L26 26 M1108 14 L1096 26 M14 779 L26 767 M1108 779 L1096 767" stroke="#0b1f6b" stroke-width=".7" opacity=".55"/>
+    <rect x="14" y="14" width="1094" height="765" fill="none" stroke="#0b1f6b" stroke-width=".8"/>
+    <rect x="26" y="26" width="1070" height="741" fill="none" stroke="#0b1f6b" stroke-width=".8"/>
+    <rect x="32" y="32" width="1058" height="729" fill="none" stroke="url(#gold)" stroke-width="2.6"/>
+    <path d="M74 44 H1048 A30 30 0 0 0 1078 74 V719 A30 30 0 0 0 1048 749 H74 A30 30 0 0 0 44 719 V74 A30 30 0 0 0 74 44 Z" fill="none" stroke="url(#gold)" stroke-width="2.4"/>
+    <path d="M82 52 H1040 A30 30 0 0 0 1070 82 V711 A30 30 0 0 0 1040 741 H82 A30 30 0 0 0 52 711 V82 A30 30 0 0 0 82 52 Z" fill="none" stroke="#0b1f6b" stroke-width="1"/>
+    <g id="rosette">
+      <circle cx="53" cy="53" r="6.5" fill="url(#gold)" stroke="#8a5f0e" stroke-width=".8"/><circle cx="53" cy="53" r="2.4" fill="#0b1f6b"/>
+      <circle cx="1069" cy="53" r="6.5" fill="url(#gold)" stroke="#8a5f0e" stroke-width=".8"/><circle cx="1069" cy="53" r="2.4" fill="#0b1f6b"/>
+      <circle cx="53" cy="740" r="6.5" fill="url(#gold)" stroke="#8a5f0e" stroke-width=".8"/><circle cx="53" cy="740" r="2.4" fill="#0b1f6b"/>
+      <circle cx="1069" cy="740" r="6.5" fill="url(#gold)" stroke="#8a5f0e" stroke-width=".8"/><circle cx="1069" cy="740" r="2.4" fill="#0b1f6b"/>
     </g>
-    <g transform="translate(1078 44) scale(-1 1)">
-      <path d="M0 0 L14 0 L0 14 Z" fill="url(#gold)" opacity="0"/>
-      <circle cx="9" cy="9" r="6.5" fill="url(#gold)" stroke="#8a5f0e" stroke-width=".8"/>
-      <circle cx="9" cy="9" r="2.4" fill="#0b1f6b"/>
-      <path d="M-14 -14 L-2 -14 M-14 -14 L-14 -2" stroke="#0b1f6b" stroke-width="0"/>
-    </g>
-    <g transform="translate(44 749) scale(1 -1)">
-      <path d="M0 0 L14 0 L0 14 Z" fill="url(#gold)" opacity="0"/>
-      <circle cx="9" cy="9" r="6.5" fill="url(#gold)" stroke="#8a5f0e" stroke-width=".8"/>
-      <circle cx="9" cy="9" r="2.4" fill="#0b1f6b"/>
-      <path d="M-14 -14 L-2 -14 M-14 -14 L-14 -2" stroke="#0b1f6b" stroke-width="0"/>
-    </g>
-    <g transform="translate(1078 749) scale(-1 -1)">
-      <path d="M0 0 L14 0 L0 14 Z" fill="url(#gold)" opacity="0"/>
-      <circle cx="9" cy="9" r="6.5" fill="url(#gold)" stroke="#8a5f0e" stroke-width=".8"/>
-      <circle cx="9" cy="9" r="2.4" fill="#0b1f6b"/>
-      <path d="M-14 -14 L-2 -14 M-14 -14 L-14 -2" stroke="#0b1f6b" stroke-width="0"/>
-    </g>
-    <path d="M561.0 21 L568.0 28 L561.0 35 L554.0 28 Z" fill="url(#gold)" stroke="#0b1f6b" stroke-width="1"/>
-    <path d="M561.0 758 L568.0 765 L561.0 772 L554.0 765 Z" fill="url(#gold)" stroke="#0b1f6b" stroke-width="1"/>
-    <path d="M28 389.5 L35 396.5 L28 403.5 L21 396.5 Z" fill="url(#gold)" stroke="#0b1f6b" stroke-width="1"/>
-    <path d="M1094 389.5 L1101 396.5 L1094 403.5 L1087 396.5 Z" fill="url(#gold)" stroke="#0b1f6b" stroke-width="1"/>
-
+    <!-- mid-edge gold studs on the tricolour band -->
+    <path d="M561 13 L569 20 L561 27 L553 20 Z" fill="url(#gold)" stroke="#0b1f6b" stroke-width=".9"/>
+    <path d="M561 766 L569 773 L561 780 L553 773 Z" fill="url(#gold)" stroke="#0b1f6b" stroke-width=".9"/>
+    <path d="M13 396.5 L20 388.5 L27 396.5 L20 404.5 Z" fill="url(#gold)" stroke="#0b1f6b" stroke-width=".9"/>
+    <path d="M1095 396.5 L1102 388.5 L1109 396.5 L1102 404.5 Z" fill="url(#gold)" stroke="#0b1f6b" stroke-width=".9"/>
     </svg>
 
   <img class="wm" id="wm" alt="" src="">
@@ -315,6 +330,7 @@
   var $ = function(id){return document.getElementById(id)};
   var cert = $('cert'), stage = $('stage'), status = $('status');
   var defaultHint = status.textContent;
+  new MutationObserver(function(){ status.classList.toggle('msg', status.textContent !== defaultHint); }).observe(status,{childList:true,characterData:true,subtree:true});
 
   function render(){
     var t = $('tournament').value, y = $('year').value.trim() || '2026';
@@ -341,13 +357,13 @@
   });
 
   function fit(){
-    var avail = Math.min(window.innerWidth - 24, 1122);
+    var cw = document.documentElement.clientWidth, avail = Math.min(cw - (cw<700?16:24), 1122);
     var s = avail / 1122;
     cert.style.transform = 'scale(' + s + ')';
     stage.style.width = (1122 * s) + 'px';
     stage.style.height = (793 * s) + 'px';
   }
-  window.addEventListener('resize', fit);
+  window.addEventListener('resize', fit); window.addEventListener('orientationchange', function(){ setTimeout(fit,200); });
   window.addEventListener('beforeprint', function(){ cert.style.transform = 'none'; });
   window.addEventListener('afterprint', fit);
 
@@ -367,7 +383,7 @@
     var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
     ready.then(function(){
       return html2canvas(cert, {
-        scale:3, backgroundColor:'#ffffff', useCORS:true, width:1122, height:793, windowWidth:1400,
+        scale:(Math.min(screen.width,innerWidth)<700?2:3), backgroundColor:'#ffffff', useCORS:true, width:1122, height:793, windowWidth:1400,
         onclone:function(doc){ var c = doc.getElementById('cert'); c.style.transform='none'; c.style.boxShadow='none'; doc.querySelectorAll('.pg.empty').forEach(function(n){n.style.display='none'}); }
       });
     }).then(function(canvas){
@@ -486,33 +502,58 @@
   var NS = 'http://www.w3.org/2000/svg';
   var GOLD = '<linearGradient id="G{k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5f0e"/><stop offset=".3" stop-color="#f2d57c"/><stop offset=".6" stop-color="#c8962a"/><stop offset="1" stop-color="#f6e29b"/></linearGradient>';
   function fill(t,k){ return t.replace(/\{k\}/g,k); }
+  function laurel(k){
+    var h='';
+    for(var side=-1; side<=1; side+=2){
+      for(var j=0;j<8;j++){
+        var t = 0.5 + j*0.30;                       // angle travelled from the bottom, radians
+        var x = 60 + side*44*Math.sin(Math.PI - t), y = 58 - 44*Math.cos(Math.PI - t);
+        var pos = side*(180 - t*180/Math.PI);       // position angle measured from the top
+        var rot = pos + (side<0 ? -40 : 40);
+        h += '<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="5.4" ry="2.1" fill="url(#G'+k+')" fill-opacity=".85" transform="rotate('+rot.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>';
+      }
+    }
+    return h;
+  }
+  function spark(x,y,r,k){ return '<path d="M'+x+' '+(y-r)+' Q'+x+' '+y+' '+(x+r)+' '+y+' Q'+x+' '+y+' '+x+' '+(y+r)+' Q'+x+' '+y+' '+(x-r)+' '+y+' Q'+x+' '+y+' '+x+' '+(y-r)+' Z" fill="#fff6cf" fill-opacity=".9"/>'; }
+  function sprig(side,k){
+    // open laurel sprig rising from the podium base; side -1 = left, +1 = right
+    var P0=[32,106],P1=[8,95],P2=[11,58], h='', X=function(x){ return side<0 ? x : 120-x; };
+    h+='<path d="M'+X(P0[0])+' '+P0[1]+' Q'+X(P1[0])+' '+P1[1]+' '+X(P2[0])+' '+P2[1]+'" fill="none" stroke="url(#G'+k+')" stroke-width="1" stroke-linecap="round"/>';
+    for(var i=0;i<7;i++){
+      var t=0.10+i*0.14, u=1-t;
+      var x=u*u*P0[0]+2*u*t*P1[0]+t*t*P2[0], y=u*u*P0[1]+2*u*t*P1[1]+t*t*P2[1];
+      var dx=2*u*(P1[0]-P0[0])+2*t*(P2[0]-P1[0]), dy=2*u*(P1[1]-P0[1])+2*t*(P2[1]-P1[1]);
+      var ang=Math.atan2(dy,dx)*180/Math.PI; if(side>0) ang=180-ang;
+      [-1,1].forEach(function(o){
+        if(o>0 && i===6) return;
+        var rot=ang+o*38, lx=X(x), ly=y;
+        h+='<ellipse cx="'+(lx+Math.cos(rot*Math.PI/180)*3.2).toFixed(1)+'" cy="'+(ly+Math.sin(rot*Math.PI/180)*3.2).toFixed(1)+'" rx="4.6" ry="1.7" fill="url(#G'+k+')" fill-opacity=".9" transform="rotate('+rot.toFixed(1)+' '+(lx+Math.cos(rot*Math.PI/180)*3.2).toFixed(1)+' '+(ly+Math.sin(rot*Math.PI/180)*3.2).toFixed(1)+')"/>';
+      });
+    }
+    return h;
+  }
   function nicheSVG(k){
     var d=document.createElementNS(NS,'svg'); d.setAttribute('viewBox','0 0 120 140');
     d.innerHTML = fill('<defs>'+GOLD+
-      '<linearGradient id="N{k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef2fb"/><stop offset="1" stop-color="#d5e0f5"/></linearGradient>'+
-      '<radialGradient id="F{k}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2d57c" stop-opacity=".75"/><stop offset="1" stop-color="#f2d57c" stop-opacity="0"/></radialGradient></defs>'+
-      '<path d="M4 112 V58 A56 56 0 0 1 116 58 V112 Z" fill="url(#N{k})" stroke="url(#G{k})" stroke-width="2.2"/>'+
-      '<path d="M9 112 V58 A51 51 0 0 1 111 58 V112" fill="none" stroke="#0b1f6b" stroke-opacity=".45" stroke-width=".8"/>'+
-      '<ellipse cx="60" cy="86" rx="50" ry="13" fill="url(#F{k})"/>'+
-      '<polygon points="60,8 61.8,12.6 66.7,12.9 62.9,16 64.1,20.8 60,18.1 55.9,20.8 57.1,16 53.3,12.9 58.2,12.6" fill="url(#G{k})" stroke="#8a5f0e" stroke-width=".4"/>',k);
+      '<radialGradient id="D{k}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#dfe8f8" stop-opacity=".95"/><stop offset=".6" stop-color="#e9effa" stop-opacity=".6"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'+
+      '<radialGradient id="F{k}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e6c05a" stop-opacity=".30"/><stop offset="1" stop-color="#e6c05a" stop-opacity="0"/></radialGradient></defs>'+
+      '<circle cx="60" cy="54" r="56" fill="url(#D{k})"/>'+
+      '<ellipse cx="60" cy="88" rx="50" ry="9" fill="url(#F{k})"/>'+
+      sprig(-1,k)+sprig(1,k),k);
     return d;
   }
   function frontSVG(k, num){
     var d=document.createElementNS(NS,'svg'); d.setAttribute('viewBox','0 0 120 140');
     d.innerHTML = fill('<defs>'+GOLD+
-      '<linearGradient id="B{k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4fc4"/><stop offset=".55" stop-color="#0d2f8a"/><stop offset="1" stop-color="#06185c"/></linearGradient>'+
-      '<linearGradient id="T{k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2f8a"/><stop offset="1" stop-color="#06185c"/></linearGradient></defs>'+
-      // podium: top plate, fluted body, base
-      '<rect x="24" y="90" width="72" height="18" fill="url(#B{k})"/>'+
-      '<path d="M36 90 V108 M48 90 V108 M60 90 V108 M72 90 V108 M84 90 V108" stroke="#fff" stroke-opacity=".10" stroke-width="1"/>'+
-      '<rect x="24" y="90" width="72" height="18" fill="none" stroke="url(#G{k})" stroke-width="1"/>'+
-      '<path d="M17 84 H103 L99 91 H21 Z" fill="url(#G{k})" stroke="#8a5f0e" stroke-width=".5"/>'+
-      '<path d="M18 84.8 H102" stroke="#fff6cf" stroke-width=".8" stroke-opacity=".8"/>'+
-      '<rect x="17" y="108" width="86" height="4.5" fill="url(#G{k})" stroke="#8a5f0e" stroke-width=".5"/>'+
-      // name tag
-      '<rect x="6" y="117" width="108" height="22" rx="3" fill="url(#T{k})" stroke="url(#G{k})" stroke-width="1.4"/>'+
-      '<rect x="9" y="120" width="102" height="16" rx="1.5" fill="none" stroke="#e6c05a" stroke-opacity=".55" stroke-width=".6"/>'+
-      '<text x="60" y="133" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" letter-spacing=".5"><tspan font-size="9" fill="#e6c05a">N.T.U.I -</tspan><tspan font-size="13" fill="#ffffff" dx="4">'+num+'</tspan></text>',k);
+      '<linearGradient id="M{k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e9f6"/><stop offset="1" stop-color="#c3cfe8"/></linearGradient></defs>'+
+      // slim podium: pale block, gold hairlines top and base
+      '<rect x="22" y="88" width="76" height="22" fill="url(#M{k})" stroke="#9fb0d6" stroke-width=".6"/>'+
+      '<rect x="18" y="85" width="84" height="3.5" fill="url(#G{k})"/>'+
+      '<rect x="18" y="110" width="84" height="2.5" fill="url(#G{k})"/>'+
+      // name plate: plain navy with a hairline gold edge
+      '<rect x="12" y="118" width="96" height="20" rx="2" fill="#0b1f6b" stroke="#c8962a" stroke-width="1"/>'+
+      '<text x="60" y="132" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" letter-spacing=".5"><tspan font-size="8.5" fill="#e6c05a">N.T.U.I -</tspan><tspan font-size="12.5" fill="#ffffff" dx="4">'+num+'</tspan></text>',k);
     return d;
   }
   function renderPigeons(){
